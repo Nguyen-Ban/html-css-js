@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="assets/css/commons.css">
+    <link rel="stylesheet" href="assets/css/icons.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Container -->
+    <div class="container display-flex flex-direction-column">
+        <!-- Header -->
+        <div class="header display-flex justify-content-between align-items-center">
+            <!-- Header left -->
+            <div class="header-left display-flex align-items-center justify-content-between">
+                <div class="navbar-event-bg display-flex align-items-center">
+                    <div class="icon icon-switch-app"></div>
+                    <div class="navbar-logo-container" style="width: 40px; height: 48px;">
+                        <div class="icon-logo"></div>
+                        <div class="bg-logo"></div>
+                    </div>
+                    <div class="header-title">Tuyển dụng</div>
+                </div>
+                <div class="navbar-search display-flex align-items-center">
+                    <div class="icon icon-search"></div>
+                    <div class="texteditor-input-search">
+                        <input type="text" placeholder="Tìm kiếm tin tuyển dụng, nhân tài ...">
+                    </div>
+                </div>
+            </div>
+            <!-- Header right -->
+            <div class="header-right display-flex justify-content-between align-items-center gap-16">
+                <div class="recruiment-page display-flex justify-content-between align-items-center">
+                    <div class="icon-default icon-global"></div>
+                    <div class="icon-text">Website tuyển dụng</div>
+                </div>
+                <div class="icon-notification-container">
+                    <div class="icon-notification-version"></div>
+                </div>
+                <div class="icon-cart-container">
+                    <div class="icon-cart"></div>
+                </div>
+                <div class="user-controlpanel display-flex align-items-center">
+                    <div class="icon-user-controlpanel icon-user-invite"></div>
+                    <div class="icon-user-controlpanel icon-user-message"></div>
+                    <div class="notification-total-number icon-user-controlpanel icon-notification-total-number" style="position: relative;">
+                        <div class="mnoti-total-number" style="display: block;">1</div>
+                    </div>
+                    <div class="icon-user-controlpanel icon-help"></div>
+                    <div class="icon-user-controlpanel icon-more-menu"></div>
+                    <div class="icon-user-controlpanel icon-knowledge"></div>
+                    <div class="avatar-account">
+                        <img style="width: 100%; height: 100%; max-width: 32px; max-height: 32px;" src="https://amisplatform.misacdn.net/APIS/PlatformAPI/api/Avatar/77b8feac-dfe5-4b47-b1ff-ac9a2eaced5a/LT0YJBOP.jpg?avatarID=03762a31-c8c5-45ae-887b-17bcdc47043b&amp;width=64&amp;height=64">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <!-- Content -->
+        <div class="content display-flex flex1">
+            <!-- Sidebar -->
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-list">
+                    <div class="sidebar-container">
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-recruiment"></div>
+                        <div class="sidebar-content">Tin tuyển dụng</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-candidate"></div>
+                        <div class="sidebar-content">Ứng viên</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-calendar"></div>
+                        <div class="sidebar-content">Lịch</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-talent-pools"></div>
+                        <div class="sidebar-content">Kho tiềm năng</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-campaign"></div>
+                        <div class="sidebar-content">Chiến dịch tuyển dụng</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-task"></div>
+                        <div class="sidebar-content">Công việc</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-email"></div>
+                        <div class="sidebar-content">aiMarketing</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-chat"></div>
+                        <div class="sidebar-content">Trao đổi với ứng viên</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-report"></div>
+                        <div class="sidebar-content">Báo cáo</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="icon sidebar-icon icon-sb-setting"></div>
+                        <div class="sidebar-content">Thiết lập</div>
+                    </div>
+                    <div class="sider-item display-flex align-items-center">
+                        <div class="sidebar-icon icon-sb-knowledge"></div>
+                        <div class="sidebar-content">Kiến thức hữu ích</div>
+                    </div>
+                    </div>
+                    <div class="sidebar-bottom" id="btnToggleSidebar">
+                        <div class="collapse-btn display-flex align-items-center">
+                            <div class="icon icon-left"></div>
+                            <div class="text-content-bottom">Thu gọn</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-content flex1">
+                <div class="title-header display-flex justify-content-between align-items-center">
+                    <div class="title-left">Ứng viên</div>
+                    <div class="title-right">
+                        <div class="btn-group display-flex">
+                            <button class="btn btn-primary btn-split-main display-flex justify-content-between align-items-center" id="btnAddCandidate" ">
+                                <div class="icon icon-add"></div>
+                                <span>Thêm ứng viên</span>
+                            </button>
+                            <button class="btn btn-primary btn-split-arrow" style="border-left: 1px solid #176cd1;">
+                                <div class="icon icon-arrow-down"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="gird-container">
+                    <div class="toolbar-wrapper display-flex justify-content-between align-items-center">
+                        <div class="toolbar-left">
+                            <div class="search-box display-flex align-items-center">
+                                <div class="ai-search-icon"></div>
+                                <div class="search-content">
+                                    <input type="text" id="txtSearch" placeholder="Tìm kiếm hoặc nhờ AI trợ giúp" class="search-input">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="toolbar-right display-flex gap-8">
+                            <div class="toolbar-box filter">
+                                <div class="icon-toolbar icon-filter"></div>
+                            </div>
+                            <div class="toolbar-box export">
+                                <div class="icon-toolbar icon-export"></div>
+                            </div>
+                            <div class="toolbar-box">
+                                <div class="icon-toolbar icon-history"></div>
+                            </div>
+                            <div class="toolbar-box">
+                                <div class="icon-toolbar icon-toolbar-setting"></div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="data-grid-container flex1">
+                        <table class="data-table" id="tbCandidate">
+                            <thead>
+                                <tr>
+                                    <th class="col-checkbox" style="width: 50px"><input type="checkbox"></th>
+                                    <th style="min-width: 327px;">Số điện thoại</th>
+                                    <th style="min-width: 150px;">Nguồn ứng viên</th>
+                                    <th style="min-width: 167px;">Họ và tên</th>
+                                    <th style="min-width: 217px;">Email</th>
+                                    <th style="min-width: 220px;">Chiến dịch tuyển dụng</th>
+                                    <th style="min-width: 200px;">Vị trí tuyển dụng</th>
+                                    <th style="min-width: 150px;">Tin tuyển dụng</th>
+                                    <th style="min-width: 180px;">Vòng tuyển dụng</th>
+                                    <th style="min-width: 116px;">Đánh giá</th>
+                                    <th style="min-width: 150px;">Ngày</th>
+                                    <th style="min-width: 150px;">Trình độ đào tạo</th>
+                                    <th style="min-width: 150px;">Nơi đào tạo</th>
+                                    <th style="min-width: 150px;">Chuyên ngành</th>
+                                    <th style="min-width: 150px;">Nơi làm việc gần đây</th>
+                                    <th style="min-width: 150px;">Nhân sự khai thác</th>
+                                    <th style="min-width: 150px;">Đơn vị sử dụng</th>
+                                    <th style="min-width: 285px;">Phù hợp với chân dung</th>
+                                    <th style="min-width: 200px;">Khu vực</th>
+                                    <th style="min-width: 150px;">Người giới thiệu</th>
+                                    <th style="min-width: 250px;">Thông tin tiếp nhận</th>
+                                    <th style="min-width: 264px;">Nguồn ứng viên</th>
+                                    <th style="min-width: 80px;">Thuộc kho tiềm năng</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0911 650 118</td>
+                                    <td>--</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info display-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="text-primary-bold">Dương Lâm Anh</div>
+                                                <div class="display-flex">
+                                                    <div class="icon icon-tick"></div>
+                                                    <div class="candidate-status">Nhân viên</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>dtthao.test05@gmail.com</td>
+                                    <td>Nhân viên quản trị nguồn...</td>
+                                    <td><span class="status-text">Đã tuyển</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0911 650 118</td>
+                                    <td>--</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info display-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="text-primary-bold">Dương Lâm Anh</div>
+                                                <div class="display-flex">
+                                                    <div class="icon icon-tick"></div>
+                                                    <div class="candidate-status">Nhân viên</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>dtthao.test05@gmail.com</td>
+                                    <td>Nhân viên quản trị nguồn...</td>
+                                    <td><span class="status-text">Đã tuyển</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0911 650 118</td>
+                                    <td>--</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info display-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="text-primary-bold">Dương Lâm Anh</div>
+                                                <div class="display-flex">
+                                                    <div class="icon icon-tick"></div>
+                                                    <div class="candidate-status">Nhân viên</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>dtthao.test05@gmail.com</td>
+                                    <td>Nhân viên quản trị nguồn...</td>
+                                    <td><span class="status-text">Đã tuyển</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0911 650 118</td>
+                                    <td>--</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info display-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="text-primary-bold">Dương Lâm Anh</div>
+                                                <div class="display-flex">
+                                                    <div class="icon icon-tick"></div>
+                                                    <div class="candidate-status">Nhân viên</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>dtthao.test05@gmail.com</td>
+                                    <td>Nhân viên quản trị nguồn...</td>
+                                    <td><span class="status-text">Đã tuyển</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0911 650 118</td>
+                                    <td>--</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info display-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="text-primary-bold">Dương Lâm Anh</div>
+                                                <div class="display-flex">
+                                                    <div class="icon icon-tick"></div>
+                                                    <div class="candidate-status">Nhân viên</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>dtthao.test05@gmail.com</td>
+                                    <td>Nhân viên quản trị nguồn...</td>
+                                    <td><span class="status-text">Đã tuyển</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0911 650 118</td>
+                                    <td>--</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info display-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="text-primary-bold">Dương Lâm Anh</div>
+                                                <div class="display-flex">
+                                                    <div class="icon icon-tick"></div>
+                                                    <div class="candidate-status">Nhân viên</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>dtthao.test05@gmail.com</td>
+                                    <td>Nhân viên quản trị nguồn...</td>
+                                    <td><span class="status-text">Đã tuyển</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0911 650 118</td>
+                                    <td>--</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info display-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="text-primary-bold">Dương Lâm Anh</div>
+                                                <div class="display-flex">
+                                                    <div class="icon icon-tick"></div>
+                                                    <div class="candidate-status">Nhân viên</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>dtthao.test05@gmail.com</td>
+                                    <td>Nhân viên quản trị nguồn...</td>
+                                    <td><span class="status-text">Đã tuyển</span></td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0911 650 118</td>
+                                    <td>--</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info display-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="text-primary-bold">Dương Lâm Anh</div>
+                                                <div class="display-flex">
+                                                    <div class="icon icon-tick"></div>
+                                                    <div class="candidate-status">Nhân viên</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>dtthao.test05@gmail.com</td>
+                                    <td>Nhân viên quản trị nguồn...</td>
+                                    <td><span class="status-text">Đã tuyển</span></td>
+                                </tr>
+                                
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0988 247 064</td>
+                                    <td>TopCV</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info dispay-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="display-flex align-items-center gap-4">
+                                                    <div class="text-primary-bold">Phan Trung...</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>--</td>
+                                    <td>Thực tập sinh Java</td>
+                                    <td>Ứng tuyển</td>
+                                </tr>
+
+                                <tr>
+                                    <td class="col-checkbox text-align-center"><input type="checkbox"></td>
+                                    <td>0961 928 747</td>
+                                    <td>Hội chợ việc làm</td>
+                                    <td>
+                                        <div class="grid-cell display-flex align-items-center">
+                                            <div class="cell-info display-flex flex-direction-column justify-content-center gap-2">
+                                                <div class="text-primary-bold">Nguyễn Hồng...</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>phamluongtb@gmail.com</td>
+                                    <td>Nhân viên kinh doanh</td>
+                                    <td>Phỏng vấn</td>
+                                </tr>
+                                </tbody>
+                        </table>
+                    </div>
+                
+                    <div class="paging-footer display-flex justify-content-between align-items-center">
+                        <div class="paging-info">Tổng: <b id="totalRecord">5383</b> bản ghi</div>
+                        <div class="paging-ctrl display-flex align-items-center gap-8">
+                            <span>Số bản ghi/trang</span>
+                            <select class="paging-select" id="pageSizeSelect">
+                                <option>25</option>
+                                <option>50</option>
+                                <option>100</option>
+                            </select>
+                            <span class="paging-range" id="pagingRange">1 - 25 bản ghi</span>
+                            <div class="paging-nav display-flex">
+                                <div class="icon icon-left-pag" id="btnPrevPage"></div>
+                                <div class="icon icon-right-pag" id="btnNextPage"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modalCandidate">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title" id="modalTitle">Thêm ứng viên</div>
+            <div class="icon-close" id="btnCloseModal">✕</div>
+        </div>
+
+        <div class="modal-body">
+            <input type="hidden" id="candidateId">
+            
+            <div class="upload-cv-box">
+                <div class="upload-cv-text">Kéo thả hoặc bấm vào đây để tải CV lên</div>
+                <div class="upload-cv-note">Chấp nhận file .doc, .docx, .pdf, .jpg, .jpeg, .png (Dung lượng < 15 Mb)</div>
+            </div>
+
+            <div class="form-section">
+                <div class="form-col-left">
+                    <div class="avatar-upload">
+                        <div>Ảnh</div>
+                    </div>
+                </div>
+
+                <div class="form-col-right">
+                    
+                    <div class="form-group">
+                        <label class="required">Họ và tên</label>
+                        <input type="text" id="inpName" placeholder="Nhập họ và tên" class="form-control">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group flex1">
+                            <label>Ngày sinh</label>
+                            <div class="input-group">
+                                <input type="text" placeholder="dd/MM/yyyy" class="form-control">
+                                <span class="icon input-icon-inside"></span>
+                            </div>
+                        </div>
+                        <div class="form-group flex1">
+                            <label>Giới tính</label>
+                            <select class="form-control">
+                                <option>Chọn giới tính</option>
+                                <option>Nam</option>
+                                <option>Nữ</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Khu vực</label>
+                        <div class="input-group has-btn">
+                            <select class="form-control">
+                                <option>Chọn giá trị</option>
+                                <option>Hà Nội</option>
+                                <option>Hồ Chí Minh</option>
+                            </select>
+                            <div class="input-group-append" style="color:#666; font-size:12px">•••</div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group flex1">
+                            <label>Số điện thoại</label>
+                            <input type="text" id="inpMobile" placeholder="Nhập số điện thoại" class="form-control">
+                        </div>
+                        <div class="form-group flex1">
+                            <label>Email</label>
+                            <input type="text" id="inpEmail" placeholder="Nhập Email" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Địa chỉ</label>
+                        <input type="text" id="inpAddress" placeholder="Nhập địa chỉ" class="form-control">
+                    </div>
+
+                    <div class="section-header-text">HỌC VẤN</div>
+
+                    <div class="form-group display-flex align-items-center gap-16">
+                        <div style="width: 130px;"><label class="required" style="margin:0">Trình độ đào tạo</label></div>
+                        <div class="input-group has-btn flex1">
+                            <input type="text" placeholder="Nhập trình độ đào tạo" class="form-control">
+                            <div class="input-group-append">+</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group display-flex align-items-center gap-16">
+                        <div style="width: 130px;"><label class="required" style="margin:0">Nơi đào tạo</label></div>
+                        <div class="input-group has-btn flex1">
+                            <input type="text" placeholder="Nhập nơi đào tạo" class="form-control">
+                            <div class="input-group-append">+</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group display-flex align-items-center gap-16">
+                        <div style="width: 130px;"><label class="required" style="margin:0">Chuyên ngành</label></div>
+                        <div class="input-group has-btn flex1">
+                            <input type="text" placeholder="Nhập chuyên ngành" class="form-control">
+                            <div class="input-group-append">+</div>
+                        </div>
+                    </div>
+
+                    <div class="link-action">+ Thêm học vấn</div>
+
+                    <div class="form-row" style="margin-top: 16px;">
+                        <div class="form-group flex1">
+                            <label class="required">Ngày ứng tuyển</label>
+                            <div class="input-group">
+                                <input type="text" value="17/12/2025" class="form-control">
+                                <span class="icon input-icon-inside"></span>
+                            </div>
+                        </div>
+                        <div class="form-group flex1">
+                            <label>Nguồn ứng viên</label>
+                            <select class="form-control">
+                                <option>Chọn nguồn ứng viên</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group flex1">
+                            <label>Nhân sự khai thác</label>
+                            <select class="form-control">
+                                <option>Đinh Nga QTHT</option>
+                            </select>
+                        </div>
+                        <div class="form-group flex1">
+                            <label>Cộng tác viên</label>
+                            <select class="form-control">
+                                <option>Chọn cộng tác viên</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group display-flex align-items-center" style="gap: 8px;">
+                        <input type="checkbox" id="chk_ref">
+                        <label for="chk_ref" style="margin:0; font-weight: 400;">Thêm nhanh người tham chiếu vào kho ứng viên</label>
+                    </div>
+
+                    <div class="link-action" style="font-weight: 600; color: #1E88E5;">+ Thêm người giới thiệu</div>
+
+                    <div class="form-group">
+                        <label>Nơi làm việc gần đây</label>
+                        <input type="text" placeholder="Nhập nơi làm việc gần đây" class="form-control">
+                    </div>
+
+                    <div class="link-action" style="font-weight: 600; color: #1E88E5; margin-bottom: 12px;">+ Thêm kinh nghiệm làm việc</div>
+                    
+                    <div class="experience-block" style="padding-left: 0;">
+                        <div class="form-group">
+                            <label>Nơi làm việc</label>
+                            <input type="text" placeholder="Nhập nơi làm việc" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Thời gian</label>
+                            <div class="date-range-group">
+                                <div class="input-group">
+                                    <input type="text" placeholder="MM/yyyy" class="form-control">
+                                    <span class="icon input-icon-inside"></span>
+                                </div>
+                                <span class="date-separator">-</span>
+                                <div class="input-group">
+                                    <input type="text" placeholder="MM/yyyy" class="form-control">
+                                    <span class="icon input-icon-inside"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Vị trí công việc</label>
+                            <input type="text" placeholder="Nhập vị trí công việc" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Mô tả công việc</label>
+                            <textarea class="form-control" placeholder="Nhập mô tả công việc"></textarea>
+                        </div>
+                    </div>
+
+                </div> </div> </div> <div class="modal-footer">
+            <button class="popup-btn popup-btn-secondary" id="btnCancelModal">Hủy</button>
+            <button class="popup-btn popup-btn-primary" id="btnSaveCandidate">Lưu</button>
+        </div>
+    </div>
+</div>
+<div id="toast-box"></div>
+    <script src="js/data/candidate-data.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/modules/state.js"></script>
+    <script src="js/modules/table.js"></script>
+    <script src="js/modules/sidebar.js"></script>
+    <script src="js/modules/modal.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

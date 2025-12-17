@@ -1,0 +1,963 @@
+﻿/* ========================================
+   BASE & RESET
+   Định nghĩa global và reset CSS cơ bản
+   ======================================== */
+
+*,
+body,
+html {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-size: 13px;
+    font-family: Helvetica, sans-serif;
+}
+
+/* ========================================
+   LAYOUT CHÍNH
+   Container và cấu trúc bố cục tổng thể
+   ======================================== */
+
+/* Container tổng - Chiếm toàn màn hình */
+.container {
+    width: auto;
+    height: 100vh;
+    background-color: #f4f5f8;
+    display: flex;
+}
+
+/* Content area - Phần dưới header, ngăn scroll ngoài */
+.content {
+    height: calc(100vh - 48px);
+    overflow: hidden;
+    display: flex;
+}
+
+/* Main content - Phần nội dung chính bên phải sidebar */
+.content .main-content {
+    background-color: #f4f5f8;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+}
+
+/* ========================================
+   HEADER
+   Thanh tiêu đề và navigation chính
+   ======================================== */
+
+/* Header container - Cố định ở trên cùng */
+.container .header {
+    height: 48px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    padding-right: 14px;
+    z-index: 10;
+}
+
+/* Header title - Tiêu đề module (Tuyển dụng) */
+.header-title {
+    color: #1f1f1f;
+    font-family: Inter;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    user-select: none;
+    margin-left: 24px;
+    margin-right: 12px;
+    white-space: nowrap;
+}
+
+/* Header - Navbar logo container */
+.header-left .navbar-logo-container {
+    margin-left: 10px;
+    margin-right: 10px;
+    position: relative;
+}
+
+/* Header - Icon text và recruitment page */
+.header-right .icon-text {
+    min-height: 24px;
+    padding: 4px 0;
+    font-size: 14px;
+}
+
+.header-right .rirecruiment-page {
+    min-width: 153px;
+}
+
+/* Header - Background event (Noel) */
+.navbar-event-bg {
+    height: 100%;
+    background: url("../icons/navbar-bg-noel.ff04816e6511986f.svg");
+    background-position: left;
+    background-repeat: no-repeat;
+    background-size: cover;
+    padding-left: 16px;
+}
+
+/* Header - Logo background decoration */
+.bg-logo {
+    margin-left: 24px;
+    margin-right: 10px;
+    background-image: url("../icons/event-header.8a0adb3bd0c107ff.svg");
+    background-position: bottom;
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 48px;
+    width: 103px;
+    position: absolute;
+    bottom: 0px;
+    z-index: 2;
+    margin-left: -9px;
+}
+
+/* Search bar trong header */
+.navbar-search {
+    height: 32px;
+    width: 360px;
+    background-color: #ebedf0;
+    border-radius: 4px;
+    padding: 0 10px;
+    margin-left: 16px;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.texteditor-input-search {
+    flex: 1;
+    display: flex;
+}
+
+.texteditor-input-search input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-size: 13px;
+    padding: 8px;
+    color: #1f1f1f;
+    font-weight: 400;
+    font-family: Inter, Helvetica, Arial, sans-serif;
+    text-overflow: ellipsis;
+    border-radius: 3px;
+    min-height: 32px;
+    padding: 6px 16px;
+    font-size: 14px;
+}
+
+/* ========================================
+   SIDEBAR
+   Menu điều hướng bên trái
+   ======================================== */
+
+/* Sidebar container - Chiếm 233px khi expanded */
+.content .sidebar {
+    width: 233px;
+    color: #aebcd0;
+    padding-top: 12px;
+    background: url("../icons/event-sidebar.86fc6daf7938e471.svg");
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    height: 100%;
+    background-color: #051529;
+    position: relative;
+    z-index: 102;
+    transition: width 0.3s ease;
+}
+
+/* Sidebar list wrapper với overlay tối */
+.sidebar-list {
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+/* Sidebar menu item - Mỗi mục trong menu */
+.sider-item {
+    cursor: pointer;
+    height: 44px;
+    padding: 0 16px;
+    margin: 4px 12px;
+    border-radius: 6px;
+    color: white;
+    transition: all 0.2s ease-in-out;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Hover state - Hiệu ứng khi di chuột qua */
+.sider-item:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+}
+
+/* Active state - Mục đang được chọn (màu xanh) */
+.sider-item.active {
+    background-color: #007aff;
+    color: #ffffff;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(0, 122, 255, 0.3);
+}
+
+/* Sidebar icon - Icon bên trái mỗi mục menu */
+.sidebar-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 12px;
+}
+
+/* Icon màu trắng khi hover hoặc active */
+.sider-item:hover .sidebar-icon,
+.sider-item.active .sidebar-icon {
+    background-color: #ffffff;
+}
+
+/* Sidebar content - Text của menu item */
+.sidebar-content {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Đảm bảo icon trong active item màu trắng */
+.sider-item.active .icon {
+    background-color: #fff;
+}
+
+/* Container nút Thu gọn ở đáy sidebar */
+.sidebar-bottom {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    padding: 0 12px;
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Button Thu gọn/Mở rộng */
+.collapse-btn {
+    height: 40px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    padding: 8px;
+}
+
+/* Text trong nút Thu gọn */
+.text-content-bottom {
+    font-weight: 500;
+    margin-left: 12px;
+    font-size: 14px;
+    color: white;
+}
+
+/* Sidebar thu gọn - Chỉ còn 68px */
+.sidebar.collapsed {
+    width: 68px;
+}
+
+/* Ẩn text khi thu gọn */
+.sidebar.collapsed .sidebar-content,
+.sidebar.collapsed .text-content-bottom {
+    display: none;
+    opacity: 0;
+}
+
+/* Xoay icon mũi tên khi thu gọn */
+.sidebar.collapsed .icon-left {
+    transform: rotate(180deg);
+}
+
+/* Center icon khi thu gọn */
+.sidebar.collapsed .sider-item {
+    padding: 0;
+    justify-content: center;
+}
+
+/* Loại bỏ margin-right của icon khi thu gọn */
+.sidebar.collapsed .sidebar-icon {
+    margin-right: 0;
+}
+
+/* ========================================
+   TOOLBAR & ACTIONS
+   Thanh công cụ với search và action buttons
+   ======================================== */
+
+/* Title header - Phần tiêu đề và nút action */
+.title-header {
+    height: 50px;
+    justify-content: space-between;
+    padding: 16px 24px 0 24px;
+}
+
+.title-left {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111;
+}
+
+/* Button group container */
+.btn-group .btn {
+    margin: 0;
+    height: 36px;
+    border: none;
+    box-shadow: none;
+}
+
+/* Primary button styling */
+.btn-primary {
+    background-color: #1E88E5;
+    color: #fff;
+}
+
+/* Split button - Phần chính (bên trái) */
+.btn-split-main {
+    border-radius: 4px 0 0 4px;
+    padding: 0 12px 0 10px;
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    gap: 8px;
+    border-left: 1px solid #176cd1;
+}
+
+.btn-split-main span {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Split button - Mũi tên dropdown (bên phải) */
+.btn-split-arrow {
+    border-radius: 0 4px 4px 0;
+    width: 36px;
+    padding-left: 8px;
+    border-left: 1px solid #176cd1;
+}
+
+/* Hover effect cho split button */
+.btn-split-main:hover,
+.btn-split-arrow:hover {
+    background-color: #1565C0;
+}
+
+/* Toolbar wrapper - Container của các control */
+.toolbar-wrapper {
+    background-color: #fff;
+    padding: 16px 16px;
+    min-height: 64px;
+    border: 1px solid #e0e0e0;
+    border: none;
+    border-radius: 4px 4px 0 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Toolbar box - Mỗi nút công cụ */
+.toolbar-box {
+    background-color: #ffffff;
+    height: 35px;
+    padding: 8px;
+    border: 1px solid #e0e6ec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+
+.toolbar-box:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Search box trong toolbar */
+.search-box {
+    width: 320px;
+    height: 32px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 0 10px;
+    background: #fff;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    margin-left: 8px;
+    font-size: 13px;
+    color: #7a8188;
+}
+
+/* ========================================
+   DATA TABLE
+   Bảng dữ liệu chính với sticky header
+   ======================================== */
+
+/* Container bọc bảng và toolbar */
+.gird-container {
+    width: 100%;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+    min-height: 0;
+}
+
+/* Container trực tiếp chứa table - Có scroll */
+.data-grid-container {
+    background-color: #fff;
+    border: none;
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+/* Table chính - Border collapse separate để sticky header hoạt động */
+.data-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Table header - Cố định khi scroll */
+.data-table thead th {
+    background-color: #f5f5f5;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    padding: 0 10px;
+    height: 48px;
+    text-align: left;
+    font-weight: 700;
+    color: #111;
+    background-color: #f9fafb;
+    border: 1px solid #e0e6ec;
+    border-left: unset;
+    border-bottom: 1px solid #d4d4d4;
+}
+
+/* Checkbox column - Chiều rộng cố định */
+.col-checkbox {
+    width: 50px;
+    min-width: 50px;
+    max-width: 50px;
+    text-align: center !important; 
+}
+
+/* Table row */
+.data-table tbody tr {
+    height: 48px;
+}
+
+/* Table cell */
+.data-table tbody td {
+    padding: 10px;
+    border-top: none;
+    border-bottom: 1px solid #ddd;
+    border-right: none;
+    vertical-align: middle;
+    color: #1f1f1f;
+}
+
+/* Hover effect - Highlight row khi di chuột qua */
+.data-table tbody tr:hover td {
+    background-color: #f2f9ff;
+}
+
+/* Text primary bold - Text chính đậm */
+.text-primary-bold {
+    font-weight: 600;
+    color: #1f1f1f;
+}
+
+/* Candidate status - Trạng thái ứng viên (màu xanh lá) */
+.candidate-status {
+    color: #48bb56;
+    padding-left: 0.25rem;
+}
+
+/* ========================================
+   PAGINATION
+   Footer phân trang và điều hướng
+   ======================================== */
+
+/* Paging footer - Container phân trang */
+.paging-footer {
+    height: 46px;
+    background-color: #f5f5f5;
+    flex-shrink: 0;
+    border-top: 1px solid #e0e0e0;
+    border-radius: 0 0 4px 4px;
+    padding: 0 16px;
+    margin-bottom: 16px;
+    z-index: 10;
+    box-sizing: border-box;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+}
+
+/* Paging select - Dropdown số bản ghi mỗi trang */
+.paging-select {
+    height: 36px;
+    font-size: 14px;
+    border-radius: 4px;
+    outline: none;
+    border: 1px solid #e0e0e0;
+    background-color: #ffffff;
+}
+
+/* Navigation button - Nút Previous/Next */
+.btn-nav {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #e0e0e0;
+    background: #fff;
+    cursor: pointer;
+    margin-left: 4px;
+    border-radius: 2px;
+}
+
+/* ========================================
+   MODAL
+   Dialog popup cho thêm/sửa ứng viên
+   ======================================== */
+
+/* Modal overlay - Lớp phủ tối toàn màn hình */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Modal open state - Hiển thị modal */
+.modal-overlay.open {
+    display: flex;
+    opacity: 1;
+}
+
+/* Modal box - Container chính của dialog */
+.modal-box {
+    width: 560px;
+    height: 90vh;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Modal header - Phần đầu với title và nút close */
+.modal-header {
+    height: 32px;
+    margin: 24px 16px 0 24px;
+    display: flex;
+    justify-content: space-between;
+    flex-shrink: 0;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #1f1f1f;
+}
+
+.icon-close {
+    font-size: 20px;
+    cursor: pointer;
+    color: #999;
+}
+
+/* Modal body - Phần content có scroll */
+.modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    background-color: #fff;
+}
+
+/* Custom scrollbar cho modal body */
+.modal-body::-webkit-scrollbar {
+    width: 8px;
+}
+
+.modal-body::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+.modal-body::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Modal footer - Phần cuối với action buttons */
+.modal-footer {
+    height: 64px;
+    padding: 0 24px;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    background-color: #fff;
+    flex-shrink: 0;
+}
+
+/* Popup button base style */
+.popup-btn {
+    height: 36px;
+    padding: 0 20px;
+    border-radius: 4px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s ease;
+}
+
+/* Secondary button - Nút Hủy */
+.popup-btn-secondary {
+    background-color: #fff;
+    border: 1px solid #d9d9d9;
+    color: #333;
+}
+
+/* Primary button - Nút Lưu */
+.popup-btn-primary {
+    background-color: #1E88E5;
+    color: #fff;    box-shadow: 0 2px 8px rgba(30, 136, 229, 0.3);
+}
+
+.popup-btn-primary:hover {
+    box-shadow: 0 4px 12px rgba(30, 136, 229, 0.4);}
+
+/* Upload CV box - Khu vực upload file */
+.upload-cv-box {
+    border: 1px dashed #1E88E5;
+    background-color: #F6FAFE;
+    border-radius: 4px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(30, 136, 229, 0.1);
+    transition: all 0.2s ease;
+}
+
+.upload-cv-box:hover {
+    box-shadow: 0 4px 12px rgba(30, 136, 229, 0.2);
+    background-color: #f0f7ff;
+}
+
+.upload-cv-text {
+    color: #1E88E5;
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.upload-cv-note {
+    font-size: 13px;
+    color: #666;
+}
+
+/* Avatar upload - Khu vực upload ảnh đại diện */
+.avatar-upload {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background-color: #fff;
+    border: 1px dashed #ccc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 12px;
+    margin: 0 auto;
+    cursor: pointer;
+}
+
+/* ========================================
+   FORM ELEMENTS
+   Input fields, labels, và form controls
+   ======================================== */
+
+/* Form section - Layout 2 cột (Avatar + Form) */
+.form-section {
+    display: flex;
+    gap: 24px;
+}
+
+/* Form column left - Cột trái cho avatar */
+.form-col-left {
+    width: 100px;
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* Form column right - Cột phải cho các field */
+.form-col-right {
+    flex: 1;
+}
+
+/* Form group - Container cho mỗi field */
+.form-group {
+    margin-bottom: 16px;
+}
+
+/* Form row - Chia các field thành hàng ngang */
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.flex1 {
+    flex: 1;
+}
+
+/* Label - Nhãn cho input field */
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Required label - Dấu sao đỏ (*) cho field bắt buộc */
+label.required::after {
+    content: " *";
+    color: #e54848;
+}
+
+/* Form control - Base style cho input/textarea/select */
+.form-control {
+    width: 100%;
+    height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #1f1f1f;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
+    box-sizing: border-box;
+    outline: none;
+    font-family: inherit;
+}
+
+/* Focus state - Border xanh khi focus */
+.form-control:focus {
+    border-color: #1E88E5;
+}
+
+/* Textarea - Auto height với resize vertical */
+textarea.form-control {
+    height: auto;
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* Input group - Nhóm input với icon hoặc button bên phải */
+.input-group {
+    position: relative;
+    display: flex;
+    width: 100%;
+}
+
+.input-group .form-control {
+    flex: 1;
+}
+
+/* Input group append - Nút hoặc icon bên phải input */
+.input-group-append {
+    width: 36px;
+    height: 36px;
+    border: 1px solid #d9d9d9;
+    border-left: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    color: #1E88E5;
+    font-size: 16px;
+}
+
+/* Input group với button - Bo góc input trái */
+.input-group.has-btn .form-control {
+    border-radius: 4px 0 0 4px;
+}
+
+/* Date range group - Nhóm 2 date picker (từ - đến) */
+.date-range-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Date separator - Dấu gạch ngang giữa 2 date */
+.date-separator {
+    color: #666;
+}
+
+/* Section header - Tiêu đề phần (VD: HỌC VẤN) */
+.section-header-text {
+    font-size: 14px;
+    font-weight: 700;
+    color: #666;
+    text-transform: uppercase;
+    margin-top: 24px;
+    margin-bottom: 12px;
+}
+
+/* Link action - Link xanh kiểu "+ Thêm..." */
+.link-action {
+    color: #1E88E5;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-block;
+    margin: 8px 0;
+}
+
+/* Link header - Link đầu mục */
+.link-header {
+    font-weight: 600;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* ========================================
+   TOAST NOTIFICATION
+   Thông báo success/error góc dưới phải
+   ======================================== */
+
+/* Toast box - Container chứa các toast */
+#toast-box {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    z-index: 10000;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Toast - Mỗi notification */
+.toast {
+    display: flex;
+    align-items: center;
+    border-radius: 4px;
+    padding: 12px 16px;
+    min-width: 300px;
+    max-width: 450px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    animation: slideInRight 0.4s ease forwards, fadeOut 0.5s ease 3s forwards;
+}
+
+/* Toast success - Thông báo thành công (xanh lá) */
+.toast-success {
+    background-color: #2ca01c;
+}
+
+/* Toast error - Thông báo lỗi (đỏ) */
+.toast-error {
+    background-color: #e54848;
+}
+
+/* Toast icon - Icon tròn bên trái */
+.toast-icon {
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* Icon color - Màu dấu tích/x theo loại toast */
+.toast-success .toast-icon {
+    color: #2ca01c;
+}
+
+.toast-error .toast-icon {
+    color: #e54848;
+}
+
+/* Toast message - Nội dung text */
+.toast-msg {
+    flex: 1;
+    line-height: 20px;
+}
+
+/* Animation slide in từ phải sang */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animation fade out sau 3 giây */
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+}
+
+/* ========================================
+   UTILITIES
+   Các class tiện ích tái sử dụng
+   ======================================== */
+
+/* Action button - Nút text không viền */
+.action-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: #1E88E5;
+    font-weight: 500;
+}
+
+.action-btn:hover {
+    text-decoration: underline;
+}

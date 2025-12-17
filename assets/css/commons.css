@@ -1,0 +1,58 @@
+/* ========================================
+   COMMONS.CSS
+   Các utility classes tái sử dụng (Flexbox, Gap, Text align)
+   ======================================== */
+
+/* === FLEXBOX UTILITIES === */
+
+.display-flex {
+    display: flex;
+}
+
+.justify-content-center {
+    justify-content: center;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.align-items-center {
+    align-items: center;
+}
+
+.flex-direction-column {
+    flex-direction: column;
+}
+
+.flex1 {
+    flex: 1;
+}
+
+/* === GAP UTILITIES === */
+
+.gap-8 {
+    gap: 8px;
+}
+
+.gap-2 {
+    gap: 2px;
+}
+
+.gap-4 {
+    gap: 4px;
+}
+
+.gap-12 {
+    gap: 12px;
+}
+
+.gap-16 {
+    gap: 16px;
+}
+
+/* === TEXT UTILITIES === */
+
+.text-align-center {
+    text-align: center;
+}
